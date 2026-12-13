@@ -1,40 +1,78 @@
 const express = require('express');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 const { ensureDb, buildInitialData } = require('./data/seed');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DB_PATH = path.join(__dirname, 'data', 'db.json');
-const UPLOAD_DIR = path.join(__dirname, 'public', 'uploads');
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const DB_PATH = IS_VERCEL
+  ? path.join(os.tmpdir(), 'spf-db.json')
+  : path.join(__dirname, 'data', 'db.json');
+const UPLOAD_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'spf-uploads')
+  : path.join(__dirname, 'public', 'uploads');
+
+let memoryDb = null;
+
+function initStorage() {
+  try {
+    if (!fs.existsSync(UPLOAD_DIR)) {
+      fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    }
+    ensureDb(DB_PATH);
+  } catch (err) {
+    console.warn('Filesystem init fallback to memory:', err.message);
+    if (!memoryDb) memoryDb = buildInitialData();
+  }
 }
-ensureDb(DB_PATH);
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '.jpg').toLowerCase() || '.jpg';
-    cb(null, `spf_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${ext}`);
-  },
-});
+initStorage();
+
+const storage = IS_VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
+      filename: (_req, file, cb) => {
+        const ext = path.extname(file.originalname || '.jpg').toLowerCase() || '.jpg';
+        cb(null, `spf_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${ext}`);
+      },
+    });
+
 const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 },
 });
 
-app.use(express.json({ limit: '5mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.static(PUBLIC_DIR));
+if (!IS_VERCEL) {
+  app.use('/uploads', express.static(UPLOAD_DIR));
+}
 
 function readDb() {
-  return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+  if (memoryDb) return memoryDb;
+  try {
+    ensureDb(DB_PATH);
+    return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+  } catch {
+    if (!memoryDb) memoryDb = buildInitialData();
+    return memoryDb;
+  }
 }
 
 function writeDb(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
+  memoryDb = data;
+  try {
+    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('Could not persist to disk, kept in memory:', err.message);
+  }
 }
 
 // Bootstrap all public site data
@@ -51,12 +89,18 @@ app.get('/api/bootstrap', (_req, res) => {
 
 // List extracted portfolio & uploaded media assets for CMS picker
 app.get('/api/media', (_req, res) => {
-  const portfolioDir = path.join(__dirname, 'public', 'assets', 'portfolio');
+  const portfolioDir = path.join(PUBLIC_DIR, 'assets', 'portfolio');
   const portfolioFiles = fs.existsSync(portfolioDir)
-    ? fs.readdirSync(portfolioDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `/assets/portfolio/${f}`)
+    ? fs
+        .readdirSync(portfolioDir)
+        .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+        .map((f) => `/assets/portfolio/${f}`)
     : [];
-  const uploadedFiles = fs.existsSync(UPLOAD_DIR)
-    ? fs.readdirSync(UPLOAD_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `/uploads/${f}`)
+  const uploadedFiles = !IS_VERCEL && fs.existsSync(UPLOAD_DIR)
+    ? fs
+        .readdirSync(UPLOAD_DIR)
+        .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+        .map((f) => `/uploads/${f}`)
     : [];
   res.json({ uploaded: uploadedFiles, library: portfolioFiles });
 });
@@ -64,6 +108,11 @@ app.get('/api/media', (_req, res) => {
 // Upload image endpoint
 app.post('/api/upload', upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image uploaded' });
+  if (IS_VERCEL && req.file.buffer) {
+    const mime = req.file.mimetype || 'image/jpeg';
+    const b64 = req.file.buffer.toString('base64');
+    return res.json({ url: `data:${mime};base64,${b64}` });
+  }
   res.json({ url: `/uploads/${req.file.filename}` });
 });
 
@@ -209,6 +258,15 @@ app.post('/api/reset-demo', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`SPF Advertising Dynamic Demo running at http://localhost:${PORT}`);
+// Fallback to index.html for root
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
+
+if (!IS_VERCEL && require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`SPF Advertising Dynamic Demo running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
