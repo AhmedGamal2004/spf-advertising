@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPF Advertising | BTL, Shopper Marketing & In-House Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo" dir="ltr" aria-label="SPF Advertising">
+        <svg class="spf-mark" dir="ltr" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" fill="#4E469C" />
+          <text x="24" y="29.5" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.5">SPF</text>
+          <text x="56" y="30" text-anchor="start" direction="ltr" unicode-bidi="bidi-override" fill="currentColor" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="1.2">ADVERTISING</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="navAbout">من نحن</a>
+        <a href="#clients" data-i18n="navClients">شركاؤنا</a>
+        <a href="#services" data-i18n="navServices">خدماتنا</a>
+        <a href="#portfolio" data-i18n="navPortfolio">أعمالنا</a>
+        <a href="#quote" data-i18n="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-ghost btn-sm" id="langToggle" type="button" title="Switch Language">
+          <span class="lang-pill">EN</span>
+        </button>
+        <button class="btn-outline btn-sm" id="openCmsBtn" type="button">
+          <span class="dot-live"></span>
+          <span data-i18n="navCms">لوحة التحكم</span>
+        </button>
+        <a href="#quote" class="btn-primary btn-sm" data-i18n="navCta">اطلب عرض سعر</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-pattern"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge" id="heroBadge"></div>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+
+        <div class="hero-pillars" id="heroPillars"></div>
+
+        <div class="hero-cta-group">
+          <a href="#portfolio" class="btn-primary btn-lg" id="heroCtaPrimary"></a>
+          <a href="#quote" class="btn-glass btn-lg" id="heroCtaSecondary"></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="showcase-stack">
+          <div class="stack-card stack-card-main">
+            <img src="assets/portfolio/p2_p4_53.jpg" alt="LPM Campaign Gate by SPF Advertising" />
+            <div class="stack-caption">
+              <span class="tag-pill">Featured BTL Campaign</span>
+              <strong>Le Petit Marseillais · Johnson's</strong>
+            </div>
+          </div>
+          <div class="stack-card stack-card-float">
+            <img src="assets/portfolio/p1_p38_3013.jpg" alt="Tefal Exhibition Booth" />
+            <div class="stack-caption-sm">Tefal Mall Booth</div>
+          </div>
+          <div class="stack-card stack-card-badge">
+            <div class="factory-badge-icon">🏭</div>
+            <div>
+              <strong data-i18n="heroFactoryTitle">مصنع إنتاج متكامل</strong>
+              <span data-i18n="heroFactorySub">التجمع الخامس – القاهرة الجديدة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="container hero-stats-wrap">
+      <div class="stats-bar" id="statsBar"></div>
+    </div>
+  </section>
+
+  <!-- Partners & Clients Marquee + Grid -->
+  <section class="section clients-section" id="clients">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="clientsEyebrow">شركاء النجاح</span>
+        <h2 class="section-title" data-i18n="clientsTitle">علامات تجارية عالمية وثقت في SPF</h2>
+        <p class="section-desc" data-i18n="clientsDesc">اضغط على أي علامة تجارية لاستعراض أعمالنا وحملاتنا المنفذة لها</p>
+      </div>
+    </div>
+
+    <div class="marquee-wrapper" aria-label="Clients Marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <div class="container">
+      <div class="clients-grid" id="clientsGrid"></div>
+    </div>
+  </section>
+
+  <!-- About & Competitive Edge -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-narrative">
+        <span class="eyebrow" data-i18n="aboutEyebrow">من نحن</span>
+        <h2 class="section-title" id="aboutTitle"></h2>
+        <p class="about-lead" id="aboutSummary"></p>
+
+        <div class="edge-box">
+          <h3 id="edgeTitle"></h3>
+          <p id="edgeText"></p>
+        </div>
+
+        <div class="competencies-wrap">
+          <span class="comp-label" data-i18n="compLabel">ركائزنا الأساسية:</span>
+          <div class="competencies-list" id="competenciesList"></div>
+        </div>
+      </div>
+
+      <div class="about-cards">
+        <div class="pillar-card pillar-1">
+          <div class="pillar-num">01</div>
+          <h3 data-i18n="pillar1Title">التصميم الإبداعي</h3>
+          <p data-i18n="pillar1Desc">فريق إبداعي متكامل بخبرة الوكالات العالمية لتصميم الستاندات والأجنحة والهويات ثلاثية الأبعاد.</p>
+        </div>
+        <div class="pillar-card pillar-2">
+          <div class="pillar-num">02</div>
+          <h3 data-i18n="pillar2Title">أعلى جودة تصنيع</h3>
+          <p data-i18n="pillar2Desc">مصنع إنتاج خاص في التجمع الخامس مجهز لأعمال الأخشاب والأكريليك والمعادن والطباعة الرقمية والأوفست.</p>
+        </div>
+        <div class="pillar-card pillar-3">
+          <div class="pillar-num">03</div>
+          <h3 data-i18n="pillar3Title">أفضل سعر وتنفيذ</h3>
+          <p data-i18n="pillar3Desc">الإنتاج المباشر دون وسطاء وفرق التركيب الميدانية يمنح عملاءنا سرعة تنفيذ وتكلفة تنافسية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid (16 Categories from PDFs) -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="servicesEyebrow">خدماتنا المتكاملة</span>
+        <h2 class="section-title" data-i18n="servicesTitle">حلول تسويق وتنفيذ شاملة لنقاط البيع والفعاليات</h2>
+        <p class="section-desc" data-i18n="servicesDesc">اضغط على أي خدمة لاستعراض نماذج الأعمال المنفذة في معرض المشاريع</p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Portfolio Showcase -->
+  <section class="section portfolio-section" id="portfolio">
+    <div class="container">
+      <div class="section-head portfolio-head">
+        <div>
+          <span class="eyebrow" data-i18n="portfolioEyebrow">معرض الأعمال والحملات</span>
+          <h2 class="section-title" data-i18n="portfolioTitle">مشاريع حقيقية تم تصميمها وتنفيذها لكبرى الشركات</h2>
+        </div>
+        <div class="portfolio-tools">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="portfolioSearch" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم المشروع أو العلامة التجارية..." />
+          </div>
+          <select id="brandFilter" class="select-control" aria-label="Filter by brand"></select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pills" id="categoryPills"></div>
+
+      <!-- Active Filter Banner -->
+      <div class="active-filter-bar hidden" id="activeFilterBar">
+        <span id="activeFilterText"></span>
+        <button type="button" class="btn-clear-filter" id="clearFiltersBtn" data-i18n="clearFilters">إلغاء الفلترة</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+
+      <div class="portfolio-footer" id="portfolioFooter">
+        <button type="button" class="btn-outline btn-lg hidden" id="loadMoreBtn" data-i18n="loadMore">عرض المزيد من المشاريع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quote Request & Contact -->
+  <section class="section quote-section" id="quote">
+    <div class="container quote-grid">
+      <div class="contact-card">
+        <span class="eyebrow eyebrow-light" data-i18n="contactEyebrow">تواصل مع مصنعنا وفريقنا</span>
+        <h2 class="contact-title" data-i18n="contactTitle">جاهزون لتنفيذ حملتك القادمة</h2>
+        <p class="contact-subtitle" data-i18n="contactSubtitle">
+          سواء كنت تخطط لإطلاق منتج جديد، تجهيز صيدليات وهايبر ماركت، أو بناء جناح معرض متكامل — فريقنا الهندسي والإبداعي في خدمتك.
+        </p>
+
+        <div class="contact-items" id="contactItems"></div>
+      </div>
+
+      <div class="quote-form-card">
+        <h3 class="form-title" data-i18n="formTitle">اطلب عرض سعر أو معاينة فنية</h3>
+        <p class="form-subtitle" data-i18n="formSubtitle">يتم تسجيل طلبك مباشرة في النظام ومراجعته من فريق المبيعات والتشغيل.</p>
+
+        <form id="quoteForm" class="quote-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="qName" data-i18n="lblName">الاسم بالكامل *</label>
+              <input id="qName" name="name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="qCompany" data-i18n="lblCompany">الشركة / العلامة التجارية</label>
+              <input id="qCompany" name="company" type="text" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="qPhone" data-i18n="lblPhone">رقم الموبايل *</label>
+              <input id="qPhone" name="phone" type="tel" required />
+            </div>
+            <div class="field">
+              <label for="qEmail" data-i18n="lblEmail">البريد الإلكتروني</label>
+              <input id="qEmail" name="email" type="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="qService" data-i18n="lblService">الخدمة المطلوبة</label>
+              <select id="qService" name="service"></select>
+            </div>
+            <div class="field">
+              <label for="qQuantity" data-i18n="lblQty">الكمية / عدد الفروع المتوقع</label>
+              <input id="qQuantity" name="quantity" type="text" placeholder="مثال: 50 ستاند / 10 فروع" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="qNotes" data-i18n="lblNotes">تفاصيل المشروع والخامات أو الموعد المستهدف</label>
+            <textarea id="qNotes" name="notes" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-lg btn-block" id="submitQuoteBtn" data-i18n="btnSubmitQuote">إرسال طلب عرض السعر</button>
+          <div class="form-feedback hidden" id="quoteFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="spf-mark spf-mark-light" dir="ltr" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" fill="#FFFFFF" />
+          <text x="24" y="29.5" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" fill="#4E469C" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.5">SPF</text>
+          <text x="56" y="30" text-anchor="start" direction="ltr" unicode-bidi="bidi-override" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="1.2">ADVERTISING</text>
+        </svg>
+        <p data-i18n="footerTagline">التصميم · الجودة · السعر — حلول تسويق مباشر وإنتاج متكامل منذ 2015.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="footerYear">2026</span> SPF Advertising Egypt.</span>
+        <span data-i18n="footerDemoNote">نسخة ديمو ديناميكية مدعومة بلوحة تحكم فورية</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close" id="lightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox-media">
+        <img id="lbImage" src="" alt="" />
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+      </div>
+      <div class="lightbox-info">
+        <div class="lb-meta-top">
+          <span class="badge-indigo" id="lbCategory"></span>
+          <span class="badge-muted" id="lbYear"></span>
+        </div>
+        <h3 id="lbTitle"></h3>
+        <div class="lb-client">
+          <span data-i18n="lbClientLabel">العميل / العلامة:</span>
+          <strong id="lbClient"></strong>
+        </div>
+        <p class="lb-specs" id="lbSpecs"></p>
+        <div class="lb-actions">
+          <button type="button" class="btn-primary" id="lbRequestSimilar" data-i18n="lbRequestBtn">اطلب تنفيذ مشروع مماثل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Dynamic CMS / Admin Studio Modal -->
+  <div class="modal-backdrop hidden" id="cmsModal" role="dialog" aria-modal="true">
+    <div class="cms-dialog">
+      <div class="cms-header">
+        <div>
+          <span class="cms-badge">LIVE DYNAMIC CMS</span>
+          <h2 data-i18n="cmsTitle">لوحة إدارة الموقع الديناميكية — SPF Studio</h2>
+        </div>
+        <div class="cms-header-actions">
+          <button type="button" class="btn-ghost btn-sm" id="resetDemoBtn" data-i18n="cmsReset">استعادة البيانات الافتراضية</button>
+          <button type="button" class="modal-close-inline" id="cmsClose">✕</button>
+        </div>
+      </div>
+
+      <div class="cms-tabs">
+        <button type="button" class="cms-tab active" data-tab="projects" data-i18n="cmsTabProjects">المشاريع (إضافة / تعديل)</button>
+        <button type="button" class="cms-tab" data-tab="inquiries" data-i18n="cmsTabInquiries">طلبات عروض الأسعار <span class="count-pill" id="inqCountBadge">0</span></button>
+        <button type="button" class="cms-tab" data-tab="site" data-i18n="cmsTabSite">بيانات الشركة والهيرو</button>
+      </div>
+
+      <div class="cms-body">
+        <!-- Tab 1: Projects Manager -->
+        <div class="cms-panel active" id="cmsTabProjects">
+          <div class="cms-split">
+            <form id="cmsProjectForm" class="cms-form-card">
+              <h3 id="cmsProjFormTitle" data-i18n="cmsAddProject">إضافة مشروع جديد</h3>
+              <input type="hidden" id="pEditId" />
+              <div class="field">
+                <label data-i18n="cmsProjTitleAr">عنوان المشروع (عربي) *</label>
+                <input type="text" id="pTitleAr" required placeholder="مثال: ستاند أرضي لمنتج جديد" />
+              </div>
+              <div class="field">
+                <label data-i18n="cmsProjTitleEn">عنوان المشروع (إنجليزي)</label>
+                <input type="text" id="pTitleEn" placeholder="e.g. Custom Acrylic Floor Stand" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label data-i18n="cmsProjClient">العميل / العلامة التجارية *</label>
+                  <input type="text" id="pClient" required placeholder="مثال: Johnson's / LG" />
+                </div>
+                <div class="field">
+                  <label data-i18n="cmsProjCategory">التصنيف</label>
+                  <select id="pCategory"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="cmsProjSpecsAr">المواصفات الفنية (عربي)</label>
+                <textarea id="pSpecsAr" rows="2" placeholder="الخامات والأبعاد والإضاءة..."></textarea>
+              </div>
+              <div class="field">
+                <label data-i18n="cmsProjSpecsEn">المواصفات الفنية (إنجليزي)</label>
+                <textarea id="pSpecsEn" rows="2" placeholder="Materials, dimensions, lighting..."></textarea>
+              </div>
+              <div class="field">
+                <label data-i18n="cmsProjImage">صورة المشروع (رفع صورة أو اختيار من مكتبة PDF)</label>
+                <div class="media-input-row">
+                  <input type="text" id="pImageUrl" placeholder="/assets/portfolio/..." />
+                  <label class="btn-outline btn-sm upload-lbl">
+                    <span data-i18n="cmsUploadImg">رفع صورة</span>
+                    <input type="file" id="pImageFile" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn-ghost btn-sm" id="toggleLibraryPicker" data-i18n="cmsPickPdf">من ملفات PDF</button>
+                </div>
+                <div class="media-picker-grid hidden" id="mediaPickerGrid"></div>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="pFeatured" />
+                <span data-i18n="cmsFeatured">عرض في المشاريع المميزة</span>
+              </label>
+              <div class="cms-form-actions">
+                <button type="submit" class="btn-primary" id="cmsSaveProjBtn" data-i18n="cmsSave">حفظ ونشر على الموقع</button>
+                <button type="button" class="btn-ghost hidden" id="cmsCancelEditBtn" data-i18n="cmsCancel">إلغاء التعديل</button>
+              </div>
+            </form>
+
+            <div class="cms-list-card">
+              <div class="cms-list-head">
+                <h3 data-i18n="cmsCurrentProjects">المشاريع الحالية على الموقع</h3>
+                <span id="cmsProjCount"></span>
+              </div>
+              <div class="cms-projects-list" id="cmsProjectsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Inquiries Inbox -->
+        <div class="cms-panel" id="cmsTabInquiries">
+          <div class="cms-inquiries-list" id="cmsInquiriesList"></div>
+        </div>
+
+        <!-- Tab 3: Site & Contact Editor -->
+        <div class="cms-panel" id="cmsTabSite">
+          <form id="cmsSiteForm" class="cms-site-form">
+            <div class="cms-site-grid">
+              <div class="cms-form-card">
+                <h3 data-i18n="cmsHeroSection">نصوص الهيرو الرئيسية</h3>
+                <div class="field">
+                  <label>العنوان الرئيسي (عربي)</label>
+                  <input type="text" id="sHeroTitleAr" />
+                </div>
+                <div class="field">
+                  <label>العنوان الرئيسي (English)</label>
+                  <input type="text" id="sHeroTitleEn" />
+                </div>
+                <div class="field">
+                  <label>الوصف الترحيبي (عربي)</label>
+                  <textarea id="sHeroSubAr" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label>الوصف الترحيبي (English)</label>
+                  <textarea id="sHeroSubEn" rows="3"></textarea>
+                </div>
+              </div>
+
+              <div class="cms-form-card">
+                <h3 data-i18n="cmsContactSection">بيانات المصنع والتواصل</h3>
+                <div class="field">
+                  <label>العنوان (عربي)</label>
+                  <input type="text" id="sAddressAr" />
+                </div>
+                <div class="field">
+                  <label>Address (English)</label>
+                  <input type="text" id="sAddressEn" />
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label>الموبايل</label>
+                    <input type="text" id="sMobile" />
+                  </div>
+                  <div class="field">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="sEmail" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>أرقام الأرضي (مفصولة بفاصلة)</label>
+                  <input type="text" id="sPhones" />
+                </div>
+              </div>
+            </div>
+            <div class="cms-site-actions">
+              <button type="submit" class="btn-primary btn-lg" data-i18n="cmsSaveSite">حفظ التغييرات وتحديث الموقع فوراً</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
