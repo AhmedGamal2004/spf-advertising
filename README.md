@@ -80,11 +80,3 @@ Accessible directly from the navigation bar (`لوحة التحكم / Live CMS`)
 │   └── assets/                   # Extracted brand logos, hero architecture & 282 portfolio visuals
 └── server.js                     # Express API server & multipart image upload handler
 ```
-
----
-
-## Company Contact Reference
-- **Headquarters & Production Factory:** Building 304, Industrial Area – The 5th Settlement, Third New Cairo, Cairo, Egypt
-- **Landline:** `0225738261` – `0225738260`
-- **Mobile:** `01065526665`
-- **Email:** `info@spf-eg.com`
